@@ -1,0 +1,29 @@
+<table border="1">
+<tr>
+    <th>Date</th>
+    <th>Status</th>
+    <th>Input Rows</th>
+    <th>Output Rows</th>
+    <th>Input</th>
+    <th>Output</th>
+</tr>
+
+{% for e in executions %}
+<tr>
+    <td>{{ e.created_at }}</td>
+    <td>{{ e.status }}</td>
+    <td>{{ e.input_rows }}</td>
+    <td>{{ e.output_rows }}</td>
+    <td>
+        {% if e.input_file %}
+            <a href="{{ e.input_file.url }}">Download</a>
+        {% endif %}
+    </td>
+    <td>
+        {% if e.output_file %}
+            <a href="{{ e.output_file.url }}">Download</a>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>

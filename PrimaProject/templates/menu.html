@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>History tools</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 32px; }
+      .wrap { max-width: 720px; margin: 0 auto; }
+      .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; }
+      .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+      a.btn, button.btn { display: inline-block; padding: 10px 14px; border-radius: 10px; border: 1px solid #111827; background: #111827; color: white; text-decoration: none; cursor: pointer; }
+      a.btn.secondary { background: white; color: #111827; }
+      input { padding: 10px 12px; border-radius: 10px; border: 1px solid #d1d5db; min-width: 220px; }
+      h1 { font-size: 20px; margin: 0 0 14px; }
+      p { margin: 0 0 18px; color: #374151; }
+      .divider { height: 1px; background: #e5e7eb; margin: 18px 0; }
+      .hint { font-size: 12px; color: #6b7280; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <h1>History upload & process</h1>
+        <p>Choose what you want to do.</p>
+
+        <div class="row">
+          <a class="btn" href="{% url 'upload' %}">Upload</a>
+          <a class="btn secondary" href="{% url 'history' %}">History</a>
+        </div>
+
+        <div class="divider"></div>
+
+        <form class="row" id="processForm">
+          <input
+            type="number"
+            name="execution_id"
+            min="1"
+            step="1"
+            placeholder="Execution ID (e.g. 12)"
+            required
+          />
+          <button class="btn" type="submit">Process</button>
+        </form>
+        <div class="hint">Process needs an execution id because the URL is <code>/process/&lt;id&gt;/</code>.</div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var form = document.getElementById("processForm");
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var id = form.elements.execution_id.value;
+          if (!id) return;
+          window.location.href = "/process/" + encodeURIComponent(id) + "/";
+        });
+      })();
+    </script>
+  </body>
+</html>
+
